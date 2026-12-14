@@ -44,7 +44,9 @@ nav { position:fixed; top:0; width:100%; z-index:100; display:flex; justify-cont
 .card { position:relative; border-radius:18px; overflow:hidden; height:360px; cursor:pointer; background:#1a1a1a; }
 .card img { width:100%; height:100%; object-fit:cover; transition:0.6s; }
 .card:hover img { transform:scale(1.08); }
-.card-overlay { position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 60%); display:flex; flex-direction:column; justify-content:flex-end; padding:20px; }
+.card::after { content:'🔍 Bonyeza Kuona Kubwa'; position:absolute; top:12px; left:12px; background:rgba(0,0,0,0.7); color:#fff; font-size:11px; padding:6px 10px; border-radius:20px; opacity:0; transition:0.3s; }
+.card:hover::after { opacity:1; }
+.card-overlay { position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 60%); display:flex; flex-direction:column; justify-content:flex-end; padding:20px; pointer-events:none; }
 .card-overlay span { background:var(--gold); color:#000; font-size:11px; font-weight:700; padding:5px 10px; border-radius:20px; width:fit-content; margin-bottom:8px; }
 .card-overlay h3 { font-size:20px; }
 .card-overlay p { font-size:13px; color:#ccc; }
@@ -82,7 +84,6 @@ label { font-size:12px; letter-spacing:1px; color:var(--gold); display:block; ma
 .admin-list-item small { color:#888; }
 .btn-red { background:#ff3b30; color:#fff; border:none; padding:8px 14px; border-radius:20px; cursor:pointer; font-size:12px; font-weight:700; margin-left:auto; }
 .btn-close { background:#222; color:#fff; border:none; padding:10px 18px; border-radius:20px; cursor:pointer; }
-/* FOOTER CLEAN - TECH DEVELOPER KAMA COPYRIGHT */
 footer { border-top:1px solid #1a1a1a; padding:35px 20px 25px; text-align:center; background:#080808; }
 .footer-dev { display:flex; flex-direction:column; align-items:center; gap:6px; }
 .footer-dev img { width:52px; height:52px; border-radius:50%; object-fit:cover; border:1.5px solid #333; }
@@ -91,7 +92,22 @@ footer { border-top:1px solid #1a1a1a; padding:35px 20px 25px; text-align:center
 .footer-dev .dev-contact { margin-top:6px; display:inline-block; background:#111; border:1px solid #2a2a2a; color:#25D366; padding:6px 18px; border-radius:50px; text-decoration:none; font-size:12px; font-weight:600; }
 .footer-dev .dev-contact:hover { background:#25D366; color:#fff; }
 .footer-copy { margin-top:18px; font-size:11px; color:#555; }
-@media(max-width:768px){ .nav-links{display:none;} .about{grid-template-columns:1fr;} .about img{height:320px;} }
+.lightbox { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.95); z-index:2000; flex-direction:column; align-items:center; justify-content:center; padding:15px; }
+.lightbox.open { display:flex; }
+.lightbox-top { width:100%; max-width:900px; display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+.lightbox-top b { font-size:13px; color:#aaa; }
+.lightbox-close { background:#fff; color:#000; border:none; width:38px; height:38px; border-radius:50%; font-size:18px; font-weight:700; cursor:pointer; }
+.lightbox-img-wrap { position:relative; width:100%; max-width:900px; display:flex; align-items:center; justify-content:center; }
+.lightbox-img-wrap img { max-width:100%; max-height:70vh; object-fit:contain; border-radius:14px; }
+.lightbox-nav { position:absolute; top:50%; transform:translateY(-50%); background:rgba(255,255,255,0.9); color:#000; border:none; width:44px; height:44px; border-radius:50%; font-size:20px; cursor:pointer; font-weight:700; }
+.lightbox-nav.prev { left:8px; }
+.lightbox-nav.next { right:8px; }
+.lightbox-info { margin-top:14px; text-align:center; max-width:900px; }
+.lightbox-info h3 { font-size:22px; }
+.lightbox-info p { color:#aaa; font-size:13px; margin-top:4px; }
+.lightbox-info span { display:inline-block; background:var(--gold); color:#000; font-size:11px; font-weight:700; padding:5px 12px; border-radius:20px; margin-bottom:8px; }
+.lightbox-book { margin-top:14px; }
+@media(max-width:768px){ .nav-links{display:none;} .about{grid-template-columns:1fr;} .about img{height:320px;} .lightbox-nav{width:38px;height:38px;} }
 </style>
 </head>
 <body>
@@ -113,14 +129,14 @@ footer { border-top:1px solid #1a1a1a; padding:35px 20px 25px; text-align:center
     <p>Photographer wa Harusi, Send Off, Kipaimara, Birthday na Event zote. Picha safi, premium, na za kisasa kutoka Wisdom Graphix.</p>
     <div class="hero-btns">
       <a class="btn-gold" href="#work">Angalia Kazi Zangu ↓</a>
-      <a class="btn-outline" href="https://wa.me/255745008948">WhatsApp Mimi</a>
+      <a class="btn-outline" href="https://wa.me/255745008948">WhatsApp Me</a>
     </div>
     <div class="stats"><div><b>250+</b>Harusi</div><div><b>500+</b>Wateja</div><div><b>5.0 ★</b>Rating</div><div><b>Dar es Salaam</b>Location</div></div>
   </div>
 </section>
 
 <section class="section" id="work">
-  <div class="section-head"><small>Portfolio - Wisdom Graphix</small><h2>Kazi Zangu</h2><p id="photoCount">Inapakia picha...</p></div>
+  <div class="section-head"><small>Portfolio - Wisdom Graphix</small><h2>Kazi Zangu</h2><p id="photoCount">Inapakia picha...</p><p style="font-size:12px; margin-top:6px; color:#C9A227;">👆 Bonyeza picha yoyote kuiona kubwa</p></div>
   <div class="filters" id="filters">
     <button class="filter-btn active" data-filter="all">Zote</button>
     <button class="filter-btn" data-filter="wedding">Wedding</button>
@@ -148,7 +164,7 @@ footer { border-top:1px solid #1a1a1a; padding:35px 20px 25px; text-align:center
 <section class="section" id="about">
   <div class="about">
     <img src="https://i.postimg.cc/hPpM34sg/image-b5ae19c.jpg" alt="Wisdom Graphix">
-    <div><small style="color:#C9A227;letter-spacing:3px;">KUHUSU WISDOM GRAPHIX</small><h2>Mimi ni Mpiga Picha<br>Anayependa Hadithi Zenu.</h2><p>Karibu sana Wisdom Graphix! Mimi ni photographer wa Dar es Salaam. Kazi yangu ni kuhakikisha siku yako muhimu inabaki hai milele kupitia picha.</p><p>✓ Harusi, Send Off, Kipaimara, Birthday<br>✓ Tunafika popote Dar es Salaam<br>✓ Picha zinatumwa haraka, safi na za premium</p><br><a class="btn-gold" href="https://wa.me/255745008948">Nipigie / WhatsApp - 0745008948</a></div>
+    <div><small style="color:#C9A227;letter-spacing:3px;">KUHUSU WISDOM GRAPHIX</small><h2>Mimi ni Mpiga Picha<br>Anayependa Hadithi Zenu.</h2><p>Karibu sana Wisdom Graphix! Mimi ni photographer wa Dar es Salaam. Kazi yangu ni kuhakikisha siku yako muhimu inabaki hai milele kupitia picha.</p><p>✓ Harusi, Send Off, Kipaimara, Birthday<br>✓ Tunafika popote Dar es Salaam<br>✓ Picha zinatumwa haraka, safi na za premium</p><br><a class="btn-gold" href="https://wa.me/255745008948">WhatsApp Me</a></div>
   </div>
 </section>
 
@@ -166,6 +182,26 @@ footer { border-top:1px solid #1a1a1a; padding:35px 20px 25px; text-align:center
   <div class="footer-copy">© 2026 WISDOM GRAPHIX • Dar es Salaam • All Rights Reserved</div>
 </footer>
 <a class="wa-float" href="https://wa.me/255745008948">💬</a>
+
+<div class="lightbox" id="lightbox" onclick="if(event.target===this) closeLightbox()">
+  <div class="lightbox-top">
+    <b id="lbCounter">1 / 1</b>
+    <button class="lightbox-close" onclick="closeLightbox()">X</button>
+  </div>
+  <div class="lightbox-img-wrap">
+    <button class="lightbox-nav prev" onclick="event.stopPropagation(); prevPhoto()">‹</button>
+    <img id="lbImg" src="" alt="Preview">
+    <button class="lightbox-nav next" onclick="event.stopPropagation(); nextPhoto()">›</button>
+  </div>
+  <div class="lightbox-info">
+    <span id="lbCat">WEDDING</span>
+    <h3 id="lbTitle">Title</h3>
+    <p id="lbLoc">📍 Location</p>
+    <div class="lightbox-book">
+      <a class="btn-gold" id="lbBook" href="https://wa.me/255745008948">Book Kama Hii 📸</a>
+    </div>
+  </div>
+</div>
 
 <div class="modal" id="passModal">
   <div class="modal-box">
@@ -221,6 +257,8 @@ firebase.initializeApp(firebaseConfig);
 const db = firebase.database();
 let currentFilter = 'all';
 let allPhotos = {};
+let visiblePhotos = [];
+let currentIndex = 0;
 let tapCount = 0;
 let tapTimer = null;
 document.getElementById('logoTap').addEventListener('click', () => {
@@ -285,15 +323,15 @@ function renderGallery(){
   const g = document.getElementById('gallery');
   const countEl = document.getElementById('photoCount');
   const entries = Object.entries(allPhotos).reverse();
-  const filtered = entries.filter(([k,p]) => currentFilter === 'all' || p.cat === currentFilter);
+  visiblePhotos = entries.filter(([k,p]) => currentFilter === 'all' || p.cat === currentFilter);
   countEl.innerText = entries.length === 0 ? "Hakuna picha bado - Karibu!" : entries.length + " Picha • Chagua Category kuona";
-  if(filtered.length === 0){
+  if(visiblePhotos.length === 0){
     g.innerHTML = `<p style="color:#aaa; grid-column:1/-1; text-align:center; padding:40px;">Hakuna picha kwenye hii category bado.<br>Boss anapost hivi karibuni!</p>`;
     return;
   }
-  g.innerHTML = filtered.map(([key,p]) => `
-    <div class="card">
-      <button class="del-btn" onclick="deletePicha('${key}')">X</button>
+  g.innerHTML = visiblePhotos.map(([key,p], idx) => `
+    <div class="card" onclick="openLightbox(${idx})">
+      <button class="del-btn" onclick="event.stopPropagation(); deletePicha('${key}')">X</button>
       <img src="${p.img}" loading="lazy">
       <div class="card-overlay"><span>${(p.cat||'').toUpperCase()}</span><h3>${p.title}</h3><p>📍 ${p.loc}</p></div>
     </div>
@@ -319,6 +357,49 @@ document.querySelectorAll('.filter-btn').forEach(btn=>{
     currentFilter = btn.getAttribute('data-filter');
     renderGallery();
   });
+});
+function openLightbox(idx){
+  currentIndex = idx;
+  showPhoto();
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function showPhoto(){
+  const item = visiblePhotos[currentIndex];
+  if(!item) return;
+  const p = item[1];
+  document.getElementById('lbImg').src = p.img;
+  document.getElementById('lbTitle').innerText = p.title;
+  document.getElementById('lbLoc').innerText = "📍 " + p.loc;
+  document.getElementById('lbCat').innerText = (p.cat||'').toUpperCase();
+  document.getElementById('lbCounter').innerText = (currentIndex+1) + " / " + visiblePhotos.length;
+  document.getElementById('lbBook').href = "https://wa.me/255745008948?text=" + encodeURIComponent("Habari Wisdom Graphix, nimeiona picha ya " + p.title + ", nahitaji kama hii!");
+}
+function nextPhoto(){
+  currentIndex = (currentIndex + 1) % visiblePhotos.length;
+  showPhoto();
+}
+function prevPhoto(){
+  currentIndex = (currentIndex - 1 + visiblePhotos.length) % visiblePhotos.length;
+  showPhoto();
+}
+function closeLightbox(){
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', (e)=>{
+  const lb = document.getElementById('lightbox');
+  if(!lb.classList.contains('open')) return;
+  if(e.key === 'Escape') closeLightbox();
+  if(e.key === 'ArrowRight') nextPhoto();
+  if(e.key === 'ArrowLeft') prevPhoto();
+});
+let touchStartX = 0;
+document.getElementById('lightbox').addEventListener('touchstart', (e)=>{ touchStartX = e.touches[0].clientX; });
+document.getElementById('lightbox').addEventListener('touchend', (e)=>{
+  const diff = e.changedTouches[0].clientX - touchStartX;
+  if(diff > 50) prevPhoto();
+  if(diff < -50) nextPhoto();
 });
 </script>
 </body>
