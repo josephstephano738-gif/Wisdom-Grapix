@@ -63,7 +63,6 @@ body.admin-mode .del-btn { display:block; }
 .about p { color:#aaa; line-height:1.8; margin-bottom:12px; }
 .contact-box { background:linear-gradient(135deg,#1a1a1a,#0f0f0f); border:1px solid #2a2a2a; border-radius:22px; padding:40px; text-align:center; }
 .contact-box h2 { font-size:36px; margin-bottom:10px; }
-.wa-float { position:fixed; bottom:20px; right:20px; background:#25D366; color:#fff; width:58px; height:58px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:28px; text-decoration:none; z-index:200; box-shadow:0 10px 25px rgba(0,0,0,0.5); }
 .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.9); z-index:1000; align-items:center; justify-content:center; padding:20px; }
 .modal.open { display:flex; }
 .modal-box { background:#161616; border:1px solid #333; border-radius:20px; padding:30px; width:100%; max-width:420px; text-align:center; }
@@ -79,11 +78,14 @@ input:focus, select:focus, textarea:focus { border-color:var(--gold); }
 label { font-size:12px; letter-spacing:1px; color:var(--gold); display:block; margin-bottom:6px; text-transform:uppercase; }
 .preview-img { width:100%; height:220px; object-fit:cover; border-radius:14px; display:none; margin-bottom:13px; border:1px solid #333; }
 .admin-list-item { display:flex; gap:12px; background:#161616; border:1px solid #222; border-radius:14px; padding:10px; align-items:center; margin-bottom:10px; }
-.admin-list-item img { width:60px; height:60px; object-fit:cover; border-radius:10px; }
+.admin-list-item img { width:60px; height:60px; object-fit:cover; border-radius:10px; flex-shrink:0; }
 .admin-list-item b { font-size:14px; }
 .admin-list-item small { color:#888; }
-.btn-red { background:#ff3b30; color:#fff; border:none; padding:8px 14px; border-radius:20px; cursor:pointer; font-size:12px; font-weight:700; margin-left:auto; }
+.btn-red { background:#ff3b30; color:#fff; border:none; padding:8px 14px; border-radius:20px; cursor:pointer; font-size:12px; font-weight:700; }
+.btn-edit { background:var(--gold); color:#000; border:none; padding:8px 16px; border-radius:20px; cursor:pointer; font-size:12px; font-weight:700; }
 .btn-close { background:#222; color:#fff; border:none; padding:10px 18px; border-radius:20px; cursor:pointer; }
+.btn-cancel-edit { background:#222; color:#fff; border:none; padding:12px; border-radius:12px; cursor:pointer; width:100%; margin-top:8px; display:none; font-size:13px; }
+.editing-banner { display:none; background:rgba(201,162,39,0.15); border:1px solid var(--gold); color:var(--gold2); padding:10px 14px; border-radius:12px; font-size:13px; margin-bottom:14px; text-align:center; font-weight:600; }
 footer { border-top:1px solid #1a1a1a; padding:35px 20px 25px; text-align:center; background:#080808; }
 .footer-dev { display:flex; flex-direction:column; align-items:center; gap:6px; }
 .footer-dev img { width:52px; height:52px; border-radius:50%; object-fit:cover; border:1.5px solid #333; }
@@ -181,7 +183,6 @@ footer { border-top:1px solid #1a1a1a; padding:35px 20px 25px; text-align:center
   </div>
   <div class="footer-copy">© 2026 WISDOM GRAPHIX • Dar es Salaam • All Rights Reserved</div>
 </footer>
-<a class="wa-float" href="https://wa.me/255745008948">💬</a>
 
 <div class="lightbox" id="lightbox" onclick="if(event.target===this) closeLightbox()">
   <div class="lightbox-top">
@@ -223,7 +224,8 @@ footer { border-top:1px solid #1a1a1a; padding:35px 20px 25px; text-align:center
     <button class="btn-close" onclick="closeAdmin()">X Funga Admin</button>
   </div>
   <div class="admin-form">
-    <h3 style="margin-bottom:18px;">📸 Post Picha Mpya</h3>
+    <h3 id="formTitle" style="margin-bottom:18px;">📸 Post Picha Mpya</h3>
+    <div class="editing-banner" id="editingBanner">✏️ Unahariri picha hii sasa - Badilisha chochote, halafu bonyeza SAVE CHANGES</div>
     <label>1. Kwanza weka picha Postimages, halafu weka Direct Link hapa</label>
     <input type="url" id="fImg" placeholder="https://i.postimg.cc/....jpg" oninput="previewImage(this.value)">
     <img id="previewImg" class="preview-img">
@@ -241,12 +243,13 @@ footer { border-top:1px solid #1a1a1a; padding:35px 20px 25px; text-align:center
     </select>
     <label>Location</label>
     <input type="text" id="fLoc" placeholder="mfano: Mlimani City, Dar es Salaam">
-    <button class="btn-gold" style="width:100%; padding:15px;" onclick="savePicha()">POST PICHA SASA 🚀</button>
+    <button class="btn-gold" id="saveBtn" style="width:100%; padding:15px;" onclick="savePicha()">POST PICHA SASA 🚀</button>
+    <button class="btn-cancel-edit" id="cancelEditBtn" onclick="cancelEdit()">Ghairi Kuhariri - Rudi Kwenye Post Mpya</button>
     <p id="saveMsg" style="text-align:center; margin-top:12px; color:#25D366; display:none;">Imetumwa! Wateja wote wanaiona sasa!</p>
   </div>
   <div class="admin-form">
     <h3 style="margin-bottom:15px;">🗂️ Picha Zangu Zote (<span id="adminCount">0</span>)</h3>
-    <p style="color:#aaa; font-size:13px; margin-bottom:15px;">Bonyeza FUTA kuiondoa picha kwenye website.</p>
+    <p style="color:#aaa; font-size:13px; margin-bottom:15px;">Bonyeza <b style="color:#C9A227;">EDIT</b> kubadilisha jina / category / location / picha. Bonyeza <b style="color:#ff3b30;">FUTA</b> kuiondoa.</p>
     <div id="adminList"></div>
   </div>
 </div>
@@ -259,6 +262,7 @@ let currentFilter = 'all';
 let allPhotos = {};
 let visiblePhotos = [];
 let currentIndex = 0;
+let editingKey = null;
 let tapCount = 0;
 let tapTimer = null;
 document.getElementById('logoTap').addEventListener('click', () => {
@@ -288,6 +292,7 @@ document.getElementById('passInput').addEventListener('keypress', (e)=>{ if(e.ke
 function closeAdmin(){
   document.getElementById('adminPanel').classList.remove('open');
   document.body.classList.remove('admin-mode');
+  cancelEdit();
 }
 function previewImage(url){
   const img = document.getElementById('previewImg');
@@ -299,18 +304,53 @@ function savePicha(){
   const cat = document.getElementById('fCat').value;
   const loc = document.getElementById('fLoc').value.trim() || "Dar es Salaam";
   if(!img){ alert("Weka Link ya picha kwanza mkuu!"); return; }
-  db.ref("portfolio").push({ title:title, cat:cat, loc:loc, img:img, time: Date.now() })
-  .then(()=>{
-    document.getElementById('fImg').value = "";
-    document.getElementById('fTitle').value = "";
-    document.getElementById('fLoc').value = "";
-    document.getElementById('previewImg').style.display = "none";
-    const m = document.getElementById('saveMsg'); m.style.display = "block";
-    setTimeout(()=>{ m.style.display = "none"; }, 3000);
-  });
+  const data = { title:title, cat:cat, loc:loc, img:img, time: Date.now() };
+  if(editingKey){
+    db.ref("portfolio/" + editingKey).update(data).then(()=>{
+      const m = document.getElementById('saveMsg'); m.innerText = "Imebadilishwa! Wateja wanaona mpya sasa! ✅"; m.style.display = "block";
+      setTimeout(()=>{ m.style.display = "none"; }, 3000);
+      cancelEdit();
+    });
+  } else {
+    db.ref("portfolio").push(data).then(()=>{
+      const m = document.getElementById('saveMsg'); m.innerText = "Imetumwa! Wateja wote wanaiona sasa!"; m.style.display = "block";
+      setTimeout(()=>{ m.style.display = "none"; }, 3000);
+      clearForm();
+    });
+  }
+}
+function clearForm(){
+  document.getElementById('fImg').value = "";
+  document.getElementById('fTitle').value = "";
+  document.getElementById('fLoc').value = "";
+  document.getElementById('previewImg').style.display = "none";
+}
+function startEdit(key){
+  const p = allPhotos[key];
+  if(!p) return;
+  editingKey = key;
+  document.getElementById('fImg').value = p.img;
+  document.getElementById('fTitle').value = p.title;
+  document.getElementById('fCat').value = p.cat;
+  document.getElementById('fLoc').value = p.loc;
+  previewImage(p.img);
+  document.getElementById('formTitle').innerText = "✏️ Hariri Picha - " + p.title;
+  document.getElementById('editingBanner').style.display = "block";
+  document.getElementById('saveBtn').innerText = "SAVE CHANGES ✅";
+  document.getElementById('cancelEditBtn').style.display = "block";
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function cancelEdit(){
+  editingKey = null;
+  clearForm();
+  document.getElementById('formTitle').innerText = "📸 Post Picha Mpya";
+  document.getElementById('editingBanner').style.display = "none";
+  document.getElementById('saveBtn').innerText = "POST PICHA SASA 🚀";
+  document.getElementById('cancelEditBtn').style.display = "none";
 }
 function deletePicha(key){
   if(confirm("Una uhakika unataka kuifuta hii picha?")){
+    if(editingKey === key) cancelEdit();
     db.ref("portfolio/" + key).remove();
   }
 }
@@ -345,7 +385,8 @@ function renderAdminList(){
   list.innerHTML = entries.map(([key,p]) => `
     <div class="admin-list-item">
       <img src="${p.img}">
-      <div><b>${p.title}</b><br><small>${p.cat} • ${p.loc}</small></div>
+      <div style="flex:1;"><b>${p.title}</b><br><small>${p.cat} • ${p.loc}</small></div>
+      <button class="btn-edit" onclick="startEdit('${key}')">EDIT ✏️</button>
       <button class="btn-red" onclick="deletePicha('${key}')">FUTA</button>
     </div>
   `).join('');
