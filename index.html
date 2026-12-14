@@ -82,16 +82,16 @@ label { font-size:12px; letter-spacing:1px; color:var(--gold); display:block; ma
 .admin-list-item small { color:#888; }
 .btn-red { background:#ff3b30; color:#fff; border:none; padding:8px 14px; border-radius:20px; cursor:pointer; font-size:12px; font-weight:700; margin-left:auto; }
 .btn-close { background:#222; color:#fff; border:none; padding:10px 18px; border-radius:20px; cursor:pointer; }
-/* CREDIT - TECH DEVELOPER */
-.credit-section { padding:30px 5% 50px; max-width:1300px; margin:0 auto; }
-.credit-card { background:linear-gradient(135deg,#161616,#0f0f0f); border:1px solid #2a2a2a; border-radius:22px; padding:22px; display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
-.credit-card img { width:70px; height:70px; border-radius:50%; object-fit:cover; border:2px solid var(--gold); }
-.credit-card h3 { font-size:20px; }
-.credit-card p { color:#aaa; font-size:13px; line-height:1.5; }
-.credit-btn { margin-left:auto; background:#25D366; color:#fff; padding:12px 26px; border-radius:50px; text-decoration:none; font-weight:700; font-size:14px; }
-.credit-btn:hover { background:#1eb85a; }
-footer { text-align:center; padding:30px; color:#666; font-size:13px; border-top:1px solid #222; }
-@media(max-width:768px){ .nav-links{display:none;} .about{grid-template-columns:1fr;} .about img{height:320px;} .credit-btn{margin-left:0;} }
+/* FOOTER CLEAN - TECH DEVELOPER KAMA COPYRIGHT */
+footer { border-top:1px solid #1a1a1a; padding:35px 20px 25px; text-align:center; background:#080808; }
+.footer-dev { display:flex; flex-direction:column; align-items:center; gap:6px; }
+.footer-dev img { width:52px; height:52px; border-radius:50%; object-fit:cover; border:1.5px solid #333; }
+.footer-dev .dev-name { font-size:13px; font-weight:600; color:#ccc; letter-spacing:0.5px; margin-top:4px; }
+.footer-dev .dev-role { font-size:11px; color:#777; letter-spacing:2px; text-transform:uppercase; }
+.footer-dev .dev-contact { margin-top:6px; display:inline-block; background:#111; border:1px solid #2a2a2a; color:#25D366; padding:6px 18px; border-radius:50px; text-decoration:none; font-size:12px; font-weight:600; }
+.footer-dev .dev-contact:hover { background:#25D366; color:#fff; }
+.footer-copy { margin-top:18px; font-size:11px; color:#555; }
+@media(max-width:768px){ .nav-links{display:none;} .about{grid-template-columns:1fr;} .about img{height:320px;} }
 </style>
 </head>
 <body>
@@ -102,7 +102,7 @@ footer { text-align:center; padding:30px; color:#666; font-size:13px; border-top
     <div class="logo-text">WISDOM <span>GRAPHIX</span></div>
   </div>
   <ul class="nav-links"><li><a href="#work">Kazi Zangu</a></li><li><a href="#services">Bei</a></li><li><a href="#about">Kuhusu Mimi</a></li></ul>
-  <a class="btn-gold" href="https://wa.me/255XXXXXXXXX">Book Sasa</a>
+  <a class="btn-gold" href="https://wa.me/255745008948">Book Sasa</a>
 </nav>
 
 <section class="hero">
@@ -113,7 +113,7 @@ footer { text-align:center; padding:30px; color:#666; font-size:13px; border-top
     <p>Photographer wa Harusi, Send Off, Kipaimara, Birthday na Event zote. Picha safi, premium, na za kisasa kutoka Wisdom Graphix.</p>
     <div class="hero-btns">
       <a class="btn-gold" href="#work">Angalia Kazi Zangu ↓</a>
-      <a class="btn-outline" href="https://wa.me/255XXXXXXXXX">WhatsApp Mimi</a>
+      <a class="btn-outline" href="https://wa.me/255745008948">WhatsApp Mimi</a>
     </div>
     <div class="stats"><div><b>250+</b>Harusi</div><div><b>500+</b>Wateja</div><div><b>5.0 ★</b>Rating</div><div><b>Dar es Salaam</b>Location</div></div>
   </div>
@@ -137,38 +137,35 @@ footer { text-align:center; padding:30px; color:#666; font-size:13px; border-top
 <section class="section" id="services">
   <div class="section-head"><small>Bei Zetu</small><h2>Packages - Wisdom Graphix</h2><p>Bei rafiki, kazi ya premium</p></div>
   <div class="services">
-    <div class="service"><div style="font-size:32px;">💍</div><h3>Wedding Package</h3><p>Full Day Coverage, Album, Drone, 300+ Edited Photos, Video Highlight</p><div class="price">Tsh 850,000/=</div><br><a class="btn-gold" href="https://wa.me/255XXXXXXXXX?text=Habari Wisdom Graphix, nahitaji Wedding Package">Book</a></div>
-    <div class="service"><div style="font-size:32px;">🎓</div><h3>Send Off / Kipaimara</h3><p>4 Hours Coverage, 100+ Edited Photos, Reels za TikTok</p><div class="price">Tsh 350,000/=</div><br><a class="btn-gold" href="https://wa.me/255XXXXXXXXX?text=Habari Wisdom Graphix, nahitaji Send Off">Book</a></div>
-    <div class="service"><div style="font-size:32px;">🎂</div><h3>Birthday / Event</h3><p>3 Hours Coverage, 80+ Edited Photos, Same Day Sneak Peek</p><div class="price">Tsh 250,000/=</div><br><a class="btn-gold" href="https://wa.me/255XXXXXXXXX?text=Habari Wisdom Graphix, nahitaji Birthday">Book</a></div>
-    <div class="service"><div style="font-size:32px;">📸</div><h3>Outdoor / Indoor Shoot</h3><p>1 Hour Photoshoot, 20 Edited Photos, Location Mzuri</p><div class="price">Tsh 120,000/=</div><br><a class="btn-gold" href="https://wa.me/255XXXXXXXXX?text=Habari Wisdom Graphix, nahitaji Photoshoot">Book</a></div>
+    <div class="service"><div style="font-size:32px;">💍</div><h3>Wedding Package</h3><p>Full Day Coverage, Album, 300+ Edited Photos, Video Highlight</p><div class="price">Tsh 400,000/=</div><br><a class="btn-gold" href="https://wa.me/255745008948?text=Habari Wisdom Graphix, nahitaji Wedding Package 400k">Book</a></div>
+    <div class="service"><div style="font-size:32px;">🎓</div><h3>Send Off</h3><p>4 Hours Coverage, 100+ Edited Photos, Reels za TikTok</p><div class="price">Tsh 250,000/=</div><br><a class="btn-gold" href="https://wa.me/255745008948?text=Habari Wisdom Graphix, nahitaji Send Off 250k">Book</a></div>
+    <div class="service"><div style="font-size:32px;">✝️</div><h3>Kipaimara</h3><p>Full Coverage, 100+ Edited Photos, Album Ndogo</p><div class="price">Tsh 250,000/=</div><br><a class="btn-gold" href="https://wa.me/255745008948?text=Habari Wisdom Graphix, nahitaji Kipaimara 250k">Book</a></div>
+    <div class="service"><div style="font-size:32px;">🎂</div><h3>Birthday / Event</h3><p>3 Hours Coverage, 80+ Edited Photos, Same Day Sneak Peek</p><div class="price">Tsh 100,000/=</div><br><a class="btn-gold" href="https://wa.me/255745008948?text=Habari Wisdom Graphix, nahitaji Birthday 100k">Book</a></div>
+    <div class="service"><div style="font-size:32px;">📸</div><h3>Outdoor / Indoor Photoshoot</h3><p>1 Hour Photoshoot, 20 Edited Photos, Location Mzuri</p><div class="price">Tsh 50,000/=</div><br><a class="btn-gold" href="https://wa.me/255745008948?text=Habari Wisdom Graphix, nahitaji Photoshoot 50k">Book</a></div>
   </div>
 </section>
 
 <section class="section" id="about">
   <div class="about">
     <img src="https://i.postimg.cc/hPpM34sg/image-b5ae19c.jpg" alt="Wisdom Graphix">
-    <div><small style="color:#C9A227;letter-spacing:3px;">KUHUSU WISDOM GRAPHIX</small><h2>Mimi ni Mpiga Picha<br>Anayependa Hadithi Zenu.</h2><p>Karibu sana Wisdom Graphix! Mimi ni photographer wa Dar es Salaam. Kazi yangu ni kuhakikisha siku yako muhimu inabaki hai milele kupitia picha.</p><p>✓ Harusi, Send Off, Kipaimara, Birthday<br>✓ Tunafika popote Dar es Salaam<br>✓ Picha zinatumwa haraka, safi na za premium</p><br><a class="btn-gold" href="https://wa.me/255XXXXXXXXX">Nipigie / WhatsApp</a></div>
+    <div><small style="color:#C9A227;letter-spacing:3px;">KUHUSU WISDOM GRAPHIX</small><h2>Mimi ni Mpiga Picha<br>Anayependa Hadithi Zenu.</h2><p>Karibu sana Wisdom Graphix! Mimi ni photographer wa Dar es Salaam. Kazi yangu ni kuhakikisha siku yako muhimu inabaki hai milele kupitia picha.</p><p>✓ Harusi, Send Off, Kipaimara, Birthday<br>✓ Tunafika popote Dar es Salaam<br>✓ Picha zinatumwa haraka, safi na za premium</p><br><a class="btn-gold" href="https://wa.me/255745008948">Nipigie / WhatsApp - 0745008948</a></div>
   </div>
 </section>
 
 <section class="section">
-  <div class="contact-box"><h2>Unataka Wisdom Graphix Ikupige Siku Yako?</h2><p style="color:#aaa;margin-bottom:20px;">Slot zinajaa haraka. Book sasa kupitia WhatsApp.</p><a class="btn-gold" href="https://wa.me/255XXXXXXXXX?text=Habari Wisdom Graphix, nahitaji kupiga picha">📱 Book Kupitia WhatsApp</a><p style="margin-top:20px;color:#888;font-size:14px;">Instagram: @wisdomgraphix • TikTok: @wisdomgraphix • Dar es Salaam</p></div>
+  <div class="contact-box"><h2>Unataka Wisdom Graphix Ikupige Siku Yako?</h2><p style="color:#aaa;margin-bottom:20px;">Slot zinajaa haraka. Book sasa kupitia WhatsApp.</p><a class="btn-gold" href="https://wa.me/255745008948?text=Habari Wisdom Graphix, nahitaji kupiga picha">📱 Book Kupitia WhatsApp</a><p style="margin-top:20px;color:#888;font-size:14px;">Instagram: @wisdomgraphix • TikTok: @wisdomgraphix • Dar es Salaam</p></div>
 </section>
 
-<!-- CREDIT YA TECH DEVELOPER - YstarPro -->
-<section class="credit-section">
-  <div class="credit-card">
+<footer>
+  <div class="footer-dev">
     <img src="https://i.postimg.cc/mkq3Bk52/IMG-20261214-173911.webp" alt="YstarPro">
-    <div>
-      <h3>Tech Developer: YstarPro🍎</h3>
-      <p>Website hii imetengenezwa na YstarPro.<br>Unahitaji Website kama hii? Bonyeza Contact hapa chini.</p>
-    </div>
-    <a class="credit-btn" href="https://wa.me/255686436004?text=Habari%20YstarPro%2C%20nahitaji%20Website%20kama%20ya%20Wisdom%20Graphix">💬 Contact</a>
+    <div class="dev-name">YstarPro🍎</div>
+    <div class="dev-role">App Developer</div>
+    <a class="dev-contact" href="https://wa.me/255686436004?text=Habari%20YstarPro%2C%20nahitaji%20Website%20kama%20ya%20Wisdom%20Graphix">Contact</a>
   </div>
-</section>
-
-<footer>© 2026 WISDOM GRAPHIX • Dar es Salaam • Developed by YstarPro🍎 • Made with ❤️ in Tanzania</footer>
-<a class="wa-float" href="https://wa.me/255XXXXXXXXX">💬</a>
+  <div class="footer-copy">© 2026 WISDOM GRAPHIX • Dar es Salaam • All Rights Reserved</div>
+</footer>
+<a class="wa-float" href="https://wa.me/255745008948">💬</a>
 
 <div class="modal" id="passModal">
   <div class="modal-box">
